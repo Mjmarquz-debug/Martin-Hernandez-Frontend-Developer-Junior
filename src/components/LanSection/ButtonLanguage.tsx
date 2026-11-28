@@ -7,7 +7,7 @@ function LanguageToggle({ isDarkMode }: { isDarkMode: boolean }) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div className='relative select-none'>
+    <div className='relative select-none '>
       
       {/* BOTÓN PRINCIPAL */}
       <button

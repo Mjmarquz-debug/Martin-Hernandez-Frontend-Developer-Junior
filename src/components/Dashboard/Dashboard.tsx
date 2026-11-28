@@ -42,7 +42,7 @@ export default function Dashboard({ isDarkMode }: { isDarkMode: boolean }) {
 
   /* GRID DASHBOARD */
   return (
-    <div className='grid h-[80vh] max-w-350 w-full grid-cols-4 grid-rows-3 auto-rows-fr gap-1 p-6 relative mx-auto'>
+    <div className="dashboard-grid relative mx-auto grid h-auto w-full min-w-0 max-w-[1200px] grid-cols-1 gap-4 px-6 py-4 xl:h-screen xl:max-h-[660px] xl:grid-cols-4 xl:grid-rows-3 xl:auto-rows-fr xl:gap-1 xl:p-6">
 
       {/* SECCION CONCEPTO */}
       <MartinConcept isDarkMode={isDarkMode} />

@@ -15,43 +15,58 @@ function ToggleSection({ isActive, setIsActive, isDarkMode }: ToggleSectionProps
   const { t } = useTranslation()
   return (
     <div
-      className={`col-start-2 row-start-2 row-span-1 rounded-xl border-2 border-black all transition-all duration-300 ease-in-out pt-[10%]
-      flex justify-center
-      relative select-none ${isDarkMode ? 'bg-[#1F2C34]' : 'bg-[#F3F3F3]'}
       style={{ fontFamily: '"Red Hat Display", sans-serif', fontWeight: 900 }}
-    `}
+      className={`relative flex min-h-0 min-w-0 select-none flex-col items-center
+        justify-center gap-2 rounded-xl border-2 border-black p-3
+        xl:col-start-2 xl:row-start-2
+        ${isDarkMode ? 'bg-[#1F2C34]' : 'bg-[#F3F3F3]'}`}
     >
-      <div className='flex flex-col items-center'>
-        <div className='relative grid grid-cols-2 bg-[#FF8600] rounded-full border-2 border-black overflow-hidden text-[15px] mx-2 cursor-pointer box-border'>
-          <div
-            className={`absolute top-0 left-0 h-full w-1/2 bg-[#44ADFF] rounded-full 
-            2xl:ring-2 xl:ring-2 md:ring-1 sm:ring-1 lg:ring-1 ring-black 
-            transition-transform duration-300 ease-in-out ${isActive ? 'translate-x-0' : 'translate-x-full'}`}
-          />
+      <div className="relative grid w-full max-w-[18rem] shrink-0 grid-cols-2
+        overflow-hidden rounded-full border-2 border-black bg-[#FF8600]
+        text-xs sm:text-[15px]">
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-y-0 left-0 w-1/2
+            rounded-full bg-[#44ADFF] ring-1 ring-black transition-transform
+            duration-300 xl:ring-2
+            ${isActive ? 'translate-x-0' : 'translate-x-full'}`}
+        />
 
-          <div
-            onClick={() => {
-              setIsActive(true)
-              localStorage.setItem('active', 'true')
-            }}
-            className='relative z-10 flex items-center justify-center px-3 py-1 whitespace-nowrap text-black dark:text-black'
-          >
-            {t('yearsLearning')}
-          </div>
+        <button
+          type="button"
+          aria-pressed={isActive}
+          onClick={() => {
+            setIsActive(true)
+            localStorage.setItem('active', 'true')
+          }}
+          className="relative z-10 min-w-0 cursor-pointer px-2 py-1 text-center
+            leading-tight text-black whitespace-normal [overflow-wrap:anywhere]"
+        >
+          {t('yearsLearning')}
+        </button>
 
-          <div
-            onClick={() => {
-              setIsActive(false)
-              localStorage.setItem('active', 'false')
-            }}
-            className='relative z-10 flex items-center justify-center px-3 py-1 text-black dark:text-black'
-          >
-            {t('projects')}
-          </div>
-        </div>
+        <button
+          type="button"
+          aria-pressed={!isActive}
+          onClick={() => {
+            setIsActive(false)
+            localStorage.setItem('active', 'false')
+          }}
+          className="relative z-10 min-w-0 cursor-pointer px-2 py-1 text-center
+            leading-tight text-black whitespace-normal [overflow-wrap:anywhere]"
+        >
+          {t('projects')}
+        </button>
+      </div>
 
-        <span className={`text-[100px] font-black transition-all duration-300 ease-in-out ${isDarkMode ? 'text-white' : 'text-black'}`}>
-          {isActive ? '1' : '+4'}
+      <div className="flex w-full items-center justify-center
+        xl:min-h-0 xl:flex-1 xl:[container-type:size]">
+        <span
+          className={`font-black leading-none text-[length:clamp(2rem,14vw,6.25rem)]
+            xl:text-[length:min(6.25rem,85cqh,45cqw)]
+            ${isDarkMode ? 'text-white' : 'text-black'}`}
+        >
+          {isActive ? '2' : '+4'}
         </span>
       </div>
     </div>

@@ -12,17 +12,14 @@ function App() {
   const [isDarkMode, setIsDarkMode] = useState(localStorage.getItem('theme') === 'dark');
 
   return (
-    <div
-      style={{ fontFamily: '"Red Hat Display", sans-serif', fontWeight: 900 }}
-      className={`h-screen w-screen flex justify-center items-center ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}
-    >
+    <div style={{ fontFamily: '"Red Hat Display", sans-serif', fontWeight: 900 }} className={`flex min-h-screen w-full items-start justify-center pt-20 overflow-x-hidden
+    xl:h-screen xl:items-center ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}>
 
       {/* BOTONES DE IDIOMA Y MODO OSCURO */}
-      <div className='absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-4 z-120'>
+      <div className="fixed top-4 left-1/2 z-[120] flex -translate-x-1/2 items-center gap-4">
         <LanguageToggle isDarkMode={isDarkMode} />
         <ModeToggle isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
       </div>
-
       {/* DASHBOARD PRINCIPAL */}
       <Dashboard isDarkMode={isDarkMode} />
 

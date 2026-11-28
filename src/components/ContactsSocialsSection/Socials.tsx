@@ -1,6 +1,7 @@
 import { IoLogoGithub, IoLogoLinkedin } from 'react-icons/io'
 import { PiReadCvLogoLight } from 'react-icons/pi'
 import { useTranslation } from 'react-i18next'
+import cvUrl from '../../assets/cvmartinhernandez.pdf?url'
 
 /* COMPONENTE REDES SOCIALES */
 function SocialsSection({ isDarkMode }: { isDarkMode: boolean }) {
@@ -34,7 +35,7 @@ function SocialsSection({ isDarkMode }: { isDarkMode: boolean }) {
         </a>
 
         {/* DESCARGAR CV */}
-        <a href='/cvmartinhernandez.pdf' download>
+        <a href={cvUrl} download="Martin_Hernandez_CV.pdf" target='_blank' rel='noopener noreferrer'>
           <PiReadCvLogoLight className={`h-10 w-auto hover:scale-110 ${isDarkMode ? 'text-white' : 'text-black'}`} />
         </a>
 

@@ -16,43 +16,71 @@ function MartinConcept({ isDarkMode }: { isDarkMode: boolean }) {
 
   return (
     <div className='relative col-span-1 row-span-3 z-50 select-none'>
-      <div className={`absolute top-0 left-0 -translate-y-1/2 -translate-x-1/3 z-50 px-8 py-1 rounded-full whitespace-nowrap text-[25px] 2xl:ring-2 xl:ring-2 lg:ring-1 md:ring-1 sm:ring-1 ring-black -rotate-20 ${bgColorBoxName}`}>
-        Martin Hernandez
+      <div
+      className={`martin-name absolute top-0 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 
+        whitespace-nowrap rounded-full px-[1.1em] py-[0.2em] leading-tight
+        ring-1 ring-black xl:ring-2
+        xl:left-0 xl:-translate-x-1/3 xl:-rotate-[20deg]
+        ${bgColorBoxName}`}
+    >
+      Martin Hernandez
+    </div>
+    <div className="relative overflow-hidden rounded-xl border-2 border-black xl:h-full">
+    <div className="relative w-full xl:h-full">
+      <img
+        loading="lazy"
+        src={PhotoProfile}
+        alt="Foto de Martin"
+        className="block h-auto w-full object-cover xl:h-full"
+      />
+
+      <div style={{
+          fontFamily: '"Red Hat Display", sans-serif',
+          fontWeight: 900,
+          fontSize: 'clamp(0.75rem, calc(0.5rem + 1.7vw), 1.25rem)',
+        }}
+        className={`absolute top-1/2 left-1/2 w-max max-w-[92%]
+          -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-black
+          px-[0.75em] py-1 text-center leading-tight whitespace-normal ${bgColorBox}`}
+      >
+        FULL STACK DEVELOPER
       </div>
+    </div>
 
-      <div className='rounded-xl relative border-2 border-black overflow-hidden h-full'>
-        <div className='relative h-full w-full'>
-          <img loading="lazy" src={PhotoProfile} alt='Foto de Martin' className='object-cover h-full w-full' />
+    <div
+      onClick={() => setExpanded(prev => !prev)}
+      className={`relative z-10 flex w-full cursor-pointer flex-col ring-black ring-2
+        xl:absolute xl:inset-x-0 xl:bottom-0 xl:max-h-full xl:ring-1
+        transition-[min-height] duration-500 ${bgExpandable}
+        ${expanded ? 'xl:min-h-[8.75rem]' : 'xl:min-h-[7.5rem]'}`}
+    >
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-label={expanded ? 'Contraer presentación' : 'Expandir presentación'}
+        className={`absolute top-0 left-4/5 z-10 flex h-8 w-8 -translate-y-1/2
+          items-center justify-center rounded-full border-2 border-black
+          transition-transform duration-300 ${bgExpandable}
+          ${expanded ? 'rotate-180' : 'rotate-0'}`}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+          stroke="currentColor"
+          className="size-8"
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
 
-          <div style={{ fontFamily: '"Red Hat Display", sans-serif', fontWeight: 900 }}
-            className={`absolute top-2/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 px-8 py-1 rounded-full whitespace-nowrap border-2 border-black text-[20px] ${bgColorBox}`}>
-            FRONT END
-          </div>
-
-          <div
-            onClick={() => setExpanded(!expanded)}
-            className={`absolute bottom-0 left-0 w-full z-10 cursor-pointer lg:ring-2 md:ring-2 sm:ring-2 xl:ring-1 ring-black transition-all duration-500 ${bgExpandable} ${expanded ? 'h-35' : 'h-30'}`}
-          >
-            <div className='absolute top-0 left-4/5 -translate-y-1/2'>
-              <button className={`w-8 h-8 rounded-full border-2 border-black flex items-center justify-center transition-all duration-300 ${bgExpandable} ${expanded ? 'rotate-180' : 'rotate-0'}`}>
-                <svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2} stroke='currentColor' className='size-8'>
-                  <path strokeLinecap='round' strokeLinejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' />
-                </svg>
-              </button>
-            </div>
-
-            <div className='relative h-full text-white text-[15px] text-center'>
-              <p className={`absolute w-full pt-6 px-3 pb-6 transition-all duration-500 transform ${expanded ? 'opacity-0 -translate-y-4' : 'opacity-100 translate-y-0'}`}>
-                {t('presentation.start')}
-              </p>
-
-              <p className={`absolute w-full text-white pt-4 px-4 transition-all duration-500 transform ${expanded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-                {t('presentation.end')}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <p className="min-h-0 px-4 pt-6 pb-5 text-center text-[15px] xl:overflow-y-auto">
+        {expanded ? t('presentation.end') : t('presentation.start')}
+      </p>
+    </div>
+  </div>
     </div>
   )
 }

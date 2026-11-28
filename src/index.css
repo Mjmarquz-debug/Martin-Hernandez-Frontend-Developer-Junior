@@ -12,3 +12,33 @@ html {
   -ms-overflow-style: none;  /* IE y Edge */
   scrollbar-width: none;     /* Firefox */
 }
+
+@media (width < 1280px) {
+  .dashboard-grid > * {
+    grid-area: auto !important;
+    min-width: 0;
+  }
+}
+
+.martin-name {
+  font-size: clamp(1.125rem, calc(1.25rem + 1vw + 0.25vh), 1.75rem);
+}
+
+@media (max-width: 600px) {
+  .martin-name {
+    font-size: clamp(1rem, calc(0.9rem + 0.65vw + 0.15vh), 1.25rem);
+  }
+}
+
+ :root {
+  --font-sans: "Red Hat Display", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+#root [style*="font-weight: 900"] {
+  font-weight: 600 !important;
+}

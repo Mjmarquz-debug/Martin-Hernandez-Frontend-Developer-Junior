@@ -17,9 +17,9 @@ const ModeToggle = ({ isDarkMode, setIsDarkMode }: ModeToggleProps) => {
       localStorage.setItem('theme', newTheme ? 'dark' : 'light')
       setIsDarkMode(newTheme)
       setRotated(!rotated)
-    }}>
+    }} className='cursor-pointer hover:scale-120 transition-transform duration-100'>
       <div className={`ring-2 border-black rounded-xl p-2 ${isDarkMode ? 'bg-[#1F2C34]' : 'bg-[#F3F3F3]'}`}>
-        <div className={`flex items-center justify-center cursor-pointer hover:scale-120 transition-transform duration-100 ${rotated ? 'rotate-180' : 'rotate-0'}`}>
+        <div className={`flex items-center justify-center ${rotated ? 'rotate-180' : 'rotate-0'}`}>
           {isDarkMode ? <SunIcon className='text-[#FFCC0B]' /> : <MoonIcon className='dark:text-gray-900' />}
         </div>
       </div>
