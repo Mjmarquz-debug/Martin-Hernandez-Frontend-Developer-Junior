@@ -2,7 +2,7 @@
 // MUESTRA LOGO Y LISTA DE CURSOS
 // APLICA ESTILO DEPENDIENDO DEL MODO OSCURO
 import PlatziLogo from '../../assets/photo/Platzi.svg'
-import PlatziLogoWhite from '../../assets/photo/Platziwhite.png'
+import PlatziLogoWhite from '../../assets/photo/platziwhite.png'
 import ListPlatzi from './ListCourse/ListPlatzi'
 
 function PlatziSection({
